@@ -1,0 +1,306 @@
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* Header and footer */
+.top,
+.top nav,
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.top {
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  gap: 0.6rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.top nav {
+  gap: 2rem;
+}
+
+.top nav a:not(.press) {
+  text-decoration: none;
+}
+
+.top nav a:not(.press):hover {
+  text-decoration: underline;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-top: var(--gap);
+  padding-block: 2rem 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+.bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+/* What you press */
+mark,
+.press {
+  background: var(--press);
+  color: var(--on-press);
+}
+
+mark {
+  padding: 0.05em 0.35em;
+  border-radius: 0.3em;
+}
+
+.press {
+  display: inline-block;
+  padding: 1rem 1.75rem;
+  border: 0;
+  border-radius: 1rem;
+  font-size: 1.375rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.press.small {
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.75rem;
+  font-size: 1.0625rem;
+}
+
+.press.small[aria-current] {
+  background: var(--quiet);
+  color: var(--ink);
+}
+
+.press:hover {
+  background: var(--press-hover);
+}
+
+.press:active {
+  transform: scale(0.98);
+}
+
+[aria-disabled="true"],
+button:disabled {
+  cursor: not-allowed;
+}
+
+.press[aria-disabled="true"],
+.press:disabled {
+  background: #b9d3cf;
+  transform: none;
+}
+
+/* The logo is a speech bubble, and so is the part of each page that speaks first. */
+.bubble {
+  position: relative;
+  padding: clamp(1.75rem, 1rem + 3.6vw, 4.25rem);
+  border-radius: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  background: var(--teal);
+  color: #fff;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: clamp(2.5rem, 9%, 6rem);
+  width: clamp(3.25rem, 7vw, 5.5rem);
+  aspect-ratio: 5 / 4;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.bubble :focus-visible {
+  outline-color: #fff;
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.375rem);
+  line-height: 1.45;
+}
+
+.icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A heading beside its content */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem 4rem;
+}
+
+@media (max-width: 56rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wide-only {
+    display: none;
+  }
+}
+
+/* A command to paste */
+.command {
+  display: flex;
+  max-width: 48rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #fff;
+  color: #12302c;
+}
+
+.command code {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.command button {
+  flex: none;
+  min-width: 7rem;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 0;
+  background: #d3e6e3;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.command button:enabled:hover {
+  background: #bfdad6;
+}
+
+.command button.press:enabled {
+  background: var(--press);
+}
+
+.command button.press:enabled:hover {
+  background: var(--press-hover);
+}
+
+.command button:disabled {
+  color: #4a6560;
+}
+
+.command :focus-visible {
+  outline-color: #12302c;
+  outline-offset: -5px;
+}
+
+@media (max-width: 34rem) {
+  .command {
+    flex-direction: column;
+  }
+}
+
+/* Questions */
+details {
+  border-bottom: 1px solid var(--line);
+}
+
+details:first-child {
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  font-size: 1.1875rem;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: 0 0.4rem 0.3rem;
+  border: solid var(--teal-text);
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 45deg;
+  transition: rotate 0.2s;
+}
+
+[open] > summary::after {
+  margin-block: 0.3rem 0;
+  rotate: 225deg;
+}
+
+summary:hover {
+  color: var(--teal-text);
+}
+
+details > p {
+  max-width: 40rem;
+  padding-bottom: 1.4rem;
+}
+
+details code {
+  overflow-wrap: anywhere;
+}
+
+/* Where the browser can, answers unfold instead of jumping open. */
+@supports (interpolate-size: allow-keywords) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.2s ease-out, content-visibility 0.2s allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+}

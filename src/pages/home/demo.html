@@ -1,0 +1,97 @@
+<section class="demo" aria-labelledby="demo-title">
+  <div class="asks">
+    <h2 id="demo-title">Ask for something</h2>
+    <p>Press one and watch the folder.</p>
+    <nav aria-label="Examples">
+      <a id="ask-form" href="#scene-form">The sign-up form lets people in without an email. Fix it.</a>
+      <a id="ask-photos" href="#scene-photos">Make a web page with our trip photos, newest first.</a>
+      <a id="ask-week" href="#scene-week">What did everyone change this week?</a>
+    </nav>
+  </div>
+
+  <div class="app">
+    <div class="scene" id="scene-form">
+      <div class="folder-view">
+        <h3>{{> icons/files.svg}} flower-shop</h3>
+        <ul>
+          <li>index.html</li>
+          <li>signup.html</li>
+          <li class="touched">signup.js <b>changed</b></li>
+          <li class="touched">signup.test.js <b>new</b></li>
+          <li>style.css</li>
+        </ul>
+      </div>
+      <div class="talk">
+        <p class="said">The sign-up form lets people in without an email. Fix it.</p>
+        <p class="did">{{> icons/files.svg}} <span>Read signup.html and signup.js</span></p>
+        <pre class="diff"><del>if (form.name.value) send(form);</del>
+<ins>if (form.name.value &amp;&amp; form.email.value) send(form);</ins></pre>
+        <p class="did">{{> icons/terminal.svg}} <span>Ran <code>npm test</code>, 14 passed</span></p>
+        <p class="did">{{> icons/browser.svg}} <span>Opened the form and sent it without an email</span></p>
+        <p class="answer">Fixed. The form now waits for an email, and I added a test so it stays that way.</p>
+      </div>
+    </div>
+
+    <div class="scene" id="scene-photos" data-later>
+      <div class="folder-view">
+        <h3>{{> icons/files.svg}} lake-trip</h3>
+        <ul>
+          <li>photos <span>48 files</span></li>
+          <li class="touched">index.html <b>new</b></li>
+          <li class="touched">style.css <b>new</b></li>
+        </ul>
+      </div>
+      <div class="talk">
+        <p class="said">Make a web page with our trip photos, newest first.</p>
+        <p class="did">{{> icons/files.svg}} <span>Read the dates of 48 photos</span></p>
+        <p class="did">{{> icons/files.svg}} <span>Wrote index.html and style.css</span></p>
+        <div class="result" role="img" aria-label="The finished page, titled Lake trip, with three photos of the lake.">
+          <b>Lake trip</b>
+          <svg viewBox="0 0 320 84" aria-hidden="true">
+            <g>
+              <path fill="#bfe6e0" d="M0 0h100v84H0z" /><circle cx="72" cy="24" r="11" fill="#ffd43b" />
+              <path fill="#2f8f85" d="m0 56 30-32 26 26 16-14 28 24v24H0z" /><path fill="#0f766e" d="M0 60h100v24H0z" />
+            </g>
+            <g transform="translate(110)">
+              <path fill="#f6c9a5" d="M0 0h100v84H0z" /><circle cx="50" cy="48" r="17" fill="#f08a4b" />
+              <path fill="#2c5f6b" d="M0 50h100v34H0z" /><path fill="none" stroke="#f6c9a5" stroke-width="3" d="M36 58h28M41 66h18M45 74h10" />
+            </g>
+            <g transform="translate(220)">
+              <path fill="#d9ebf5" d="M0 0h100v84H0z" /><path fill="#1f5c4d" d="m14 62 13-42 13 42zM34 62l11-32 11 32zM66 62l12-46 12 46z" />
+              <path fill="#7fb8a4" d="M0 60h100v24H0z" />
+            </g>
+          </svg>
+        </div>
+        <p class="did">{{> icons/browser.svg}} <span>Opened the page to check it</span></p>
+        <p class="answer">Your page is ready in the lake-trip folder. Open index.html to see it.</p>
+      </div>
+    </div>
+
+    <div class="scene" id="scene-week" data-later>
+      <div class="folder-view">
+        <h3>{{> icons/files.svg}} card-game</h3>
+        <ul>
+          <li>art <span>31 files</span></li>
+          <li>rules.md</li>
+          <li>server.py</li>
+          <li>table.py</li>
+        </ul>
+        <p>Nothing changed</p>
+      </div>
+      <div class="talk">
+        <p class="said">What did everyone change this week?</p>
+        <p class="did">{{> icons/git.svg}} <span>Read 12 commits since Monday</span></p>
+        <p class="did">{{> icons/mcp.svg}} <span>Looked up 3 tasks on your team’s board</span></p>
+        <div class="answer">
+          <p>Three things moved:</p>
+          <ul>
+            <li>Mika redrew the face cards.</li>
+            <li>Sol fixed the bug where a player could draw twice.</li>
+            <li>June started on online play. It isn’t finished, and its task is still open.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="drawing">A drawing of the app, not a screenshot.</p>
+  </div>
+</section>

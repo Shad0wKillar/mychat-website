@@ -1,0 +1,13 @@
+[
+  "MyChat-win-x64.exe",
+  "MyChat-win-arm64.exe",
+  "MyChat-mac-arm64.dmg",
+  "MyChat-mac-x64.dmg",
+  "MyChat-linux-x64.pacman",
+  "MyChat-linux-aarch64.pacman",
+  "MyChat-linux-amd64.deb",
+  "MyChat-linux-arm64.deb",
+  "MyChat-linux-x86_64.AppImage",
+  "MyChat-linux-arm64.AppImage",
+  "SHA256SUMS"
+]

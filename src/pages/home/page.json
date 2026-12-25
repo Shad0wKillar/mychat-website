@@ -1,0 +1,5 @@
+{
+  "title": "MyChat: an AI that works in your own folders",
+  "description": "A private AI coding workspace for your group. It edits your files, runs commands and checks the result, on your own computer.",
+  "output": "index.html"
+}

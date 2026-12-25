@@ -1,0 +1,112 @@
+<div class="system" id="linux">
+  <div class="bubble get">
+    <h2 class="unseen">Install on Linux</h2>
+    {{> pages/download/parts/unpublished.html}}
+    <div class="command main">
+      <code id="command-linux" tabindex="0">curl -fsSL {{SITE}}/install.sh | sh</code>
+      <button class="press" type="button" data-copy="command-linux" {{#unpublished}}disabled{{/unpublished}}>Copy</button>
+    </div>
+    <p class="under">
+      Paste this into a terminal. It works on Arch, Ubuntu, Debian, Fedora and most others. It picks the right
+      package for your system and checks it before installing. If you’d rather pick one yourself, see
+      <a href="#linux-files">all the files</a>.
+    </p>
+  </div>
+
+  <section aria-labelledby="after-linux">
+    <h2 id="after-linux">After you paste the command</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Enter your password if it asks</h3>
+          <p>
+            Arch, Ubuntu, Debian and systems based on them install MyChat as a normal package, which needs your
+            password. Other systems install it for your account only.
+          </p>
+        </div>
+        <div class="picture" role="img" aria-label="A terminal asking for a password, then saying that MyChat is installed.">
+          <pre class="terminal">Downloading MyChat-linux-x64.pacman
+Installing. Your password may be needed.
+[sudo] password for you:
+<b>MyChat is installed.</b></pre>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Open MyChat</h3>
+          <p>It’s in your apps menu now. You can also type <code>mychat</code> in the terminal.</p>
+        </div>
+        <div class="picture" role="img" aria-label="An apps menu with mychat typed in the search field. The MyChat icon is marked.">
+          <div class="menu">
+            <i>mychat</i>
+            <mark><img src="/assets/images/icon.svg" alt="" width="52" height="52" />MyChat</mark>
+          </div>
+        </div>
+      </li>
+      {{> pages/download/parts/invite-step.html}}
+    </ol>
+  </section>
+
+  <section aria-labelledby="linux-files">
+    <h2 id="linux-files">All the files</h2>
+    <table class="files">
+      <thead>
+        <tr><th scope="col">Your system</th><th scope="col">Download</th><th scope="col">Then</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Arch, Manjaro, EndeavourOS</th>
+          <td>
+            <a {{file:MyChat-linux-x64.pacman}} aria-label="Arch package for x64">x64</a>
+            <a {{file:MyChat-linux-aarch64.pacman}} aria-label="Arch package for ARM">ARM</a>
+          </td>
+          <td>Run <code>sudo pacman -U</code> and the file’s name</td>
+        </tr>
+        <tr>
+          <th scope="row">Ubuntu, Debian, Mint</th>
+          <td>
+            <a {{file:MyChat-linux-amd64.deb}} aria-label="Debian package for x64">x64</a>
+            <a {{file:MyChat-linux-arm64.deb}} aria-label="Debian package for ARM">ARM</a>
+          </td>
+          <td>Run <code>sudo apt install ./</code> and the file’s name</td>
+        </tr>
+        <tr>
+          <th scope="row">Fedora, openSUSE and others</th>
+          <td>
+            <a {{file:MyChat-linux-x86_64.AppImage}} aria-label="AppImage for x64">x64</a>
+            <a {{file:MyChat-linux-arm64.AppImage}} aria-label="AppImage for ARM">ARM</a>
+          </td>
+          <td>Make the AppImage executable, then open it</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="under-table">Most computers are x64. To check yours, run <code>uname -m</code>: x86_64 means x64, and aarch64 means ARM.</p>
+  </section>
+
+  <section class="split" aria-labelledby="help-linux">
+    <h2 id="help-linux">If Linux shows something else</h2>
+    <div>
+      <details>
+        <summary>It says MyChat needs a system with glibc</summary>
+        <p>Your system uses musl, as Alpine does. There is no version of MyChat for it.</p>
+      </details>
+      <details>
+        <summary>How do I check a file myself?</summary>
+        <p>
+          Download the <a {{file:SHA256SUMS}}>list of checksums</a> to the same folder and run
+          <code>sha256sum --ignore-missing -c SHA256SUMS</code>. The command at the top does this for you.
+        </p>
+      </details>
+      <details>
+        <summary>How do I remove MyChat?</summary>
+        <p>
+          On Arch, run <code>sudo pacman -R mychat</code>. On Ubuntu and Debian, run
+          <code>sudo apt remove mychat</code>. If you have the AppImage, delete
+          <code>~/.local/share/mychat</code>, <code>~/.local/bin/mychat</code> and
+          <code>~/.local/share/applications/app.mychat.desktop.desktop</code>. Your chats stay in
+          <code>~/.mychat</code>. Delete it to remove them too.
+        </p>
+      </details>
+    </div>
+  </section>
+</div>

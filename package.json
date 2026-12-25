@@ -1,0 +1,13 @@
+{
+  "name": "mychat-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && node preview.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

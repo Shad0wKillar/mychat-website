@@ -1,0 +1,109 @@
+<div class="system" id="windows">
+  <div class="bubble get">
+    <h2 class="unseen">Download for Windows</h2>
+    {{> pages/download/parts/unpublished.html}}
+    <div class="choice">
+      <a class="press" {{file:MyChat-win-x64.exe}} data-other="MyChat-win-arm64.exe" data-other-label="Download for Windows on ARM">Download for Windows</a>
+      <p data-build="usual">
+        For Windows 10 and 11. If your PC has a Snapdragon processor,
+        <a {{file:MyChat-win-arm64.exe}}>download the ARM version</a>.
+      </p>
+      <p data-build="other" hidden>
+        For Windows 11 on an ARM processor, which this PC has. For another PC,
+        <a {{file:MyChat-win-x64.exe}}>download the usual version</a>.
+      </p>
+    </div>
+    <div class="or">
+      <p>Or open PowerShell from the Start menu and paste this. It downloads, checks and opens the installer.</p>
+      <div class="command">
+        <code id="command-windows" tabindex="0">irm {{SITE}}/install.ps1 | iex</code>
+        <button type="button" data-copy="command-windows" {{#unpublished}}disabled{{/unpublished}}>Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="after-windows">
+    <h2 id="after-windows">After the download</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Open the file</h3>
+          <p>
+            Your browser shows it at the top right when it’s done. You can also find it in your Downloads
+            folder.
+          </p>
+        </div>
+        <div class="picture" role="img" aria-label="A browser’s list of downloads with the MyChat installer. Open file is marked.">
+          <div class="downloads">
+            <b>Downloads</b>
+            <img src="/assets/images/icon.svg" alt="" width="36" height="36" />
+            <span data-filename>MyChat-win-x64.exe</span>
+            <mark>Open file</mark>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Get past the blue warning</h3>
+          <p>
+            Windows doesn’t know who made MyChat, so it stops to ask. It hasn’t found anything wrong. Press
+            More info, and a second button appears. Press Run anyway.
+          </p>
+          <p>Do this only for files you got from this page.</p>
+        </div>
+        <div class="picture pair" role="img" aria-label="The blue Windows warning twice. First More info is marked. Then a new button, Run anyway, is marked.">
+          <div class="smartscreen">
+            <b>Windows protected your PC</b>
+            <p>
+              Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br />
+              <mark>More info</mark>
+            </p>
+            <div class="buttons"><span>Don’t run</span></div>
+          </div>
+          <div class="smartscreen">
+            <b>Windows protected your PC</b>
+            <p>App: <span data-filename>MyChat-win-x64.exe</span><br />Publisher: Unknown publisher</p>
+            <div class="buttons"><mark>Run anyway</mark><span>Don’t run</span></div>
+          </div>
+        </div>
+      </li>
+      {{> pages/download/parts/invite-step.html}}
+    </ol>
+  </section>
+
+  <section class="split" aria-labelledby="help-windows">
+    <h2 id="help-windows">If Windows shows something else</h2>
+    <div>
+      <details>
+        <summary>My browser won’t keep the file</summary>
+        <p>
+          In Edge, open Downloads, press the three dots next to the file and choose Keep. Or use the PowerShell
+          command at the top of this page.
+        </p>
+      </details>
+      <details>
+        <summary>There is no Run anyway button</summary>
+        <p>
+          Some new PCs have Smart App Control turned on, which blocks every app it doesn’t know. On some
+          versions of Windows it can’t be turned back on without resetting the PC, so ask the person who invited
+          you before you change it.
+        </p>
+      </details>
+      <details>
+        <summary>How do I check the file myself?</summary>
+        <p>
+          Run <code>Get-FileHash</code> and the file’s name in PowerShell. The result must match the line for
+          that file in the <a {{file:SHA256SUMS}}>list of checksums</a>. The PowerShell command at the top does
+          this for you.
+        </p>
+      </details>
+      <details>
+        <summary>How do I remove MyChat?</summary>
+        <p>
+          Open Settings, then Apps, then Installed apps. Find MyChat and choose Uninstall. Your chats stay in a
+          folder named .mychat in your user folder. Delete it to remove them too.
+        </p>
+      </details>
+    </div>
+  </section>
+</div>

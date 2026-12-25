@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}}</title>
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="theme-color" content="#F7FAF9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1F1C" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="{{ADDRESS}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MyChat" />
+    <meta property="og:title" content="{{TITLE}}" />
+    <meta property="og:description" content="{{DESCRIPTION}}" />
+    <meta property="og:url" content="{{ADDRESS}}" />
+    <meta property="og:image" content="{{SITE}}/assets/images/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/images/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/site.css" />
+    {{HEAD}}
+  </head>
+  <body data-state="{{STATE}}">
+    <a class="skip" href="#content">Skip to the content</a>
+    {{> layout/header.html}}
+    <main id="content" tabindex="-1">
+{{CONTENT}}
+    </main>
+    {{> layout/footer.html}}
+  </body>
+</html>

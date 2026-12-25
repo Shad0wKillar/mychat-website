@@ -1,0 +1,440 @@
+/* early.js names the system, so only its guide is drawn. */
+[data-system="windows"] :is(#mac, #linux),
+[data-system="mac"] :is(#windows, #linux),
+[data-system="linux"] :is(#windows, #mac) {
+  display: none;
+}
+
+/* A link such as /download/#mac opens the guide without scrolling the tabs out of view. */
+[data-system] .system {
+  scroll-margin-top: 100vh;
+}
+
+/* Without JavaScript the three guides follow each other. */
+html:not([data-system]) .system + .system {
+  margin-top: var(--gap);
+}
+
+.intro {
+  padding-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.intro .lead {
+  max-width: 50rem;
+  margin-top: 1.25rem;
+}
+
+.phone {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+/* Folder tabs, joined to the part they open. */
+.systems {
+  display: flex;
+  gap: 0.4rem;
+  margin: 2.5rem 0 0 clamp(1.75rem, 1rem + 3vw, 3.5rem);
+}
+
+.systems a {
+  align-self: flex-end;
+  padding: 0.65rem clamp(1rem, 3vw, 2rem);
+  border-radius: 1rem 1rem 0 0;
+  background: var(--quiet);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s, padding-block 0.15s;
+}
+
+.systems a:hover {
+  background: var(--line);
+}
+
+.systems a[aria-selected="true"] {
+  padding-block: 0.9rem;
+  background: var(--teal);
+  color: #fff;
+}
+
+.unpublished {
+  max-width: 40rem;
+  margin-bottom: 1.75rem;
+  font-weight: 700;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.choice .press {
+  flex: none;
+}
+
+.choice p {
+  max-width: 36rem;
+}
+
+.or {
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid #4b9d96;
+}
+
+.or p {
+  max-width: 48rem;
+  margin-bottom: 1rem;
+}
+
+.under {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+}
+
+/* The guide */
+main .system > section:first-of-type {
+  margin-top: clamp(6.5rem, 5rem + 4vw, 8.5rem);
+}
+
+.steps {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps > li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 28rem);
+  gap: 0 2rem;
+  align-items: center;
+  padding-block: 2.75rem;
+  border-bottom: 1px solid var(--line);
+  counter-increment: step;
+}
+
+.steps > li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.steps > li > div:first-child {
+  align-self: start;
+}
+
+.steps > li::before {
+  content: counter(step);
+  align-self: start;
+  color: var(--teal-text);
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.steps > li > div:first-child p {
+  max-width: 34rem;
+  margin-top: 0.6rem;
+}
+
+/* Drawings of the windows people will meet, so they recognise them. They stay light in dark mode. */
+.picture {
+  color: #12302c;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.picture p {
+  margin-top: 0.4rem;
+}
+
+.picture mark {
+  font-weight: 700;
+}
+
+.picture.pair > * + * {
+  margin-top: 1rem;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.buttons > * {
+  padding: 0.35rem 1.1rem;
+}
+
+.downloads,
+.window,
+.alert,
+.setting,
+.disk,
+.menu {
+  border: 1px solid #cfdedb;
+  background: #fff;
+}
+
+.downloads {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 0.9rem;
+  justify-items: start;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-radius: 0.75rem;
+}
+
+.downloads b {
+  grid-column: 1 / -1;
+  margin-bottom: 0.9rem;
+  font-size: 1.125rem;
+}
+
+.downloads img {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.smartscreen {
+  padding: 1.4rem 1.5rem;
+  background: #0b4a86;
+  color: #fff;
+}
+
+.smartscreen b {
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.smartscreen p mark {
+  display: inline-block;
+  margin-top: 0.6rem;
+}
+
+.smartscreen .buttons > * {
+  border-radius: 0;
+}
+
+.smartscreen .buttons span {
+  outline: 1px solid #fff;
+  outline-offset: -1px;
+}
+
+.window {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.75rem 2.25rem 2rem;
+  border-radius: 0.75rem;
+}
+
+.window b {
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.window i,
+.menu i {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #a9c2bd;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.window mark {
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.alert {
+  max-width: 18rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 1.25rem;
+  border-radius: 1.5rem;
+  text-align: center;
+}
+
+.alert .buttons {
+  flex-direction: column;
+}
+
+.alert .buttons > * {
+  border-radius: 999px;
+}
+
+.alert span {
+  background: #e3eeec;
+}
+
+.setting {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+}
+
+.setting mark {
+  justify-self: end;
+  margin-top: 0.75rem;
+  padding: 0.3rem 0.9rem;
+}
+
+.disk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 2.5rem 2rem;
+  border-radius: 1rem;
+}
+
+.disk svg {
+  min-width: 0;
+}
+
+.disk path {
+  fill: none;
+  stroke: #4a6560;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.folder {
+  position: relative;
+  padding: 1.1rem 0.8rem 0.9rem;
+  border-radius: 0.2rem 0.5rem 0.5rem;
+  background: #cfe5f5;
+}
+
+.folder::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 2.6rem;
+  height: 0.55rem;
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: inherit;
+}
+
+.menu {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  padding: 1.5rem 2rem 1.75rem;
+  border-radius: 1rem;
+}
+
+.menu i {
+  justify-self: stretch;
+}
+
+.menu mark {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0.9rem 1.25rem 0.6rem;
+  border-radius: 0.9rem;
+}
+
+.terminal {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  background: var(--code);
+  color: #dff1ee;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.terminal b {
+  color: var(--bright);
+}
+
+/* Every Linux file */
+.files {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.files :is(th, td) {
+  padding: 1rem 1.5rem 1rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: baseline;
+}
+
+.files thead th {
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.files td a {
+  margin-right: 1rem;
+  font-weight: 700;
+}
+
+.under-table {
+  margin-top: 1.25rem;
+  color: var(--soft);
+}
+
+@media (max-width: 60rem) {
+  .choice {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .steps > li {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 1.5rem 0.75rem;
+  }
+
+  .steps > li::before {
+    font-size: 2.25rem;
+  }
+
+  .picture {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  .files thead {
+    display: none;
+  }
+
+  .files tr {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .files :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  .choice .press {
+    align-self: stretch;
+    text-align: center;
+  }
+
+  .disk {
+    padding-inline: 1.25rem;
+  }
+}

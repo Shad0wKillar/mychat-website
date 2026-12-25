@@ -1,0 +1,109 @@
+<div class="system" id="mac">
+  <div class="bubble get">
+    <h2 class="unseen">Download for Mac</h2>
+    {{> pages/download/parts/unpublished.html}}
+    <div class="choice">
+      <a class="press" {{file:MyChat-mac-arm64.dmg}} data-other="MyChat-mac-x64.dmg" data-other-label="Download for Intel Mac">Download for Mac</a>
+      <p data-build="usual">
+        For macOS 13 or later, on a Mac with an Apple chip (M1 or later). To check yours, open the Apple menu and
+        choose About This Mac. If it says Intel,
+        <a {{file:MyChat-mac-x64.dmg}}>download the Intel version</a>.
+      </p>
+      <p data-build="other" hidden>
+        For macOS 13 or later, on a Mac with an Intel processor, which this Mac has. For a Mac with an Apple chip,
+        <a {{file:MyChat-mac-arm64.dmg}}>download the Apple chip version</a>.
+      </p>
+    </div>
+    <div class="or">
+      <p>
+        Or paste this into Terminal. It picks the version for your Mac, checks it, puts it in Applications and
+        opens it, so only your invite is left.
+      </p>
+      <div class="command">
+        <code id="command-mac" tabindex="0">curl -fsSL {{SITE}}/install.sh | sh</code>
+        <button type="button" data-copy="command-mac" {{#unpublished}}disabled{{/unpublished}}>Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="after-mac">
+    <h2 id="after-mac">After the download</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Drag MyChat into Applications</h3>
+          <p>Open the file you downloaded. A window shows MyChat next to your Applications folder.</p>
+        </div>
+        <div class="picture" role="img" aria-label="The MyChat icon with an arrow to the Applications folder.">
+          <div class="disk">
+            <img src="/assets/images/icon.svg" alt="" width="60" height="60" />
+            <svg viewBox="0 0 100 30" width="100" height="30"><path d="M4 24Q50 -4 94 22M82 6L95 23L74 26" /></svg>
+            <span class="folder">Applications</span>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Open MyChat, and let the Mac refuse</h3>
+          <p>
+            Your Mac doesn’t know who made MyChat, so it won’t open it the first time. It hasn’t found anything
+            wrong. Press Done. Don’t move it to the Trash.
+          </p>
+        </div>
+        <div class="picture" role="img" aria-label="A Mac warning that MyChat was not opened. The Done button is marked.">
+          <div class="alert">
+            <b>“MyChat” Not Opened</b>
+            <p>Apple could not verify “MyChat” is free of malware that may harm your Mac.</p>
+            <div class="buttons"><mark>Done</mark><span>Move to Trash</span></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Allow it in System Settings</h3>
+          <p>
+            Open System Settings, then Privacy &amp; Security, and scroll down to Security. Press Open Anyway next
+            to MyChat and enter your Mac’s password. You do this once.
+          </p>
+          <p>Do this only for files you got from this page.</p>
+        </div>
+        <div class="picture" role="img" aria-label="The Security part of System Settings. The Open Anyway button is marked.">
+          <div class="setting">
+            <b>Security</b>
+            <p>“MyChat” was blocked to protect your Mac.</p>
+            <mark>Open Anyway</mark>
+          </div>
+        </div>
+      </li>
+      {{> pages/download/parts/invite-step.html}}
+    </ol>
+  </section>
+
+  <section class="split" aria-labelledby="help-mac">
+    <h2 id="help-mac">If your Mac shows something else</h2>
+    <div>
+      <details>
+        <summary>I don’t see Open Anyway</summary>
+        <p>
+          The button is there for about an hour after the Mac refused. Open MyChat from Applications once more,
+          press Done, and go back to Privacy &amp; Security.
+        </p>
+      </details>
+      <details>
+        <summary>How do I check the file myself?</summary>
+        <p>
+          Run <code>shasum -a 256</code> and the file’s name in Terminal. The result must match the line for that
+          file in the <a {{file:SHA256SUMS}}>list of checksums</a>. The Terminal command at the top does this for
+          you.
+        </p>
+      </details>
+      <details>
+        <summary>How do I remove MyChat?</summary>
+        <p>
+          Drag MyChat from Applications to the Trash. Your chats stay in a folder named .mychat in your home
+          folder. Delete it to remove them too.
+        </p>
+      </details>
+    </div>
+  </section>
+</div>
