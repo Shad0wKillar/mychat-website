@@ -33,7 +33,11 @@
       throw 'The download is damaged. Try again.'
     }
     Write-Host 'Installing'
-    $installer = Start-Process $file -Wait -PassThru
+    # Not -Wait, which also waits for the app that the installer opens at the end.
+    $installer = Start-Process $file -PassThru
+    # Without this, PowerShell 5.1 can lose the exit code.
+    $null = $installer.Handle
+    $installer.WaitForExit()
     if ($installer.ExitCode -ne 0) { throw "The installer stopped with code $($installer.ExitCode)." }
     Write-Host 'MyChat is installed. Open it from the Start menu.'
   } finally {

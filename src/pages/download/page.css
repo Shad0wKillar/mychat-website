@@ -15,6 +15,10 @@ html:not([data-system]) .system + .system {
   margin-top: var(--gap);
 }
 
+html:not([data-system]) [data-copy] {
+  display: none;
+}
+
 .intro {
   padding-top: clamp(1.5rem, 4vw, 3.5rem);
 }

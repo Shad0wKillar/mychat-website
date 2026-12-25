@@ -19,7 +19,8 @@ if (releases && !/^[\w.-]+\/[\w.-]+$/.test(releases)) {
 }
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = config.url || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
-if (!/^https?:\/\/[\w.:-]+$/.test(site)) {
+// The one-line installers run what this address sends, so it must be encrypted.
+if (!/^(https:\/\/[\w.:-]+|http:\/\/localhost(:\d+)?)$/.test(site)) {
   throw new Error(`"url" must look like https://example.com, not "${site}".`);
 }
 const downloads = releases ? `https://github.com/${releases}/releases/latest/download` : "";

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
@@ -113,6 +114,26 @@ test("shared links open the right guide", () =>
     assert.equal(opened("#linux-files", "Windows NT 10.0"), "linux");
   }));
 
+test("phones and tablets are told that MyChat needs a computer", () =>
+  built(published, (read) => {
+    const isPhone = (userAgent, maxTouchPoints) => {
+      const dataset = {};
+      runInNewContext(read("assets/download/early.js"), {
+        location: { hash: "" },
+        navigator: { userAgent, maxTouchPoints },
+        document: { documentElement: { dataset } },
+      });
+      return "phone" in dataset;
+    };
+    const mac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15";
+    assert.equal(isPhone(mac, 5), true, "iPad");
+    assert.equal(isPhone("Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)", 5), true, "iPad, mobile site");
+    assert.equal(isPhone("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", 5), true);
+    assert.equal(isPhone("Mozilla/5.0 (Linux; Android 10; K)", 5), true);
+    assert.equal(isPhone(mac, 0), false);
+    assert.equal(isPhone("Mozilla/5.0 (Windows NT 10.0; Win64; x64)", 10), false, "PC with a touch screen");
+  }));
+
 // The Content-Security-Policy in vercel.json blocks these, and the page would look broken only once online.
 test("no page has inline scripts or styles, or loads from elsewhere", () =>
   built(published, (read) => {
@@ -130,6 +151,15 @@ test("every page folder has a page.json", () => {
     for (const field of ["title", "description", "output"]) assert.ok(page[field], `${name}: ${field}`);
   }
 });
+
+test("an address without encryption stops the build", () =>
+  inFolder((folder) => {
+    for (const part of ["build.mjs", "src"]) cpSync(join(root, part), join(folder, part), { recursive: true });
+    for (const [url, status] of [["http://example.com", 1], ["https://example.com", 0], ["http://localhost:3000", 0]]) {
+      writeFileSync(join(folder, "site.config.json"), JSON.stringify({ releases: "", url }));
+      assert.equal(spawnSync(process.execPath, [join(folder, "build.mjs"), join(folder, "out")]).status, status, url);
+    }
+  }));
 
 test("a wrong repository name stops the build", () =>
   inFolder((out) => assert.notEqual(build(out, { MYCHAT_RELEASES: "https://github.com/a/b" }).status, 0)));

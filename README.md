@@ -14,7 +14,8 @@ at `/download/`. It is plain HTML, CSS and JavaScript with no packages to instal
    already in [vercel.json](vercel.json).
 
 The site’s address appears in the one-line installers. It is the project’s production domain on Vercel. To
-use another one, set `url` in `site.config.json`, for example `"https://example.com"`.
+use another one, set `url` in `site.config.json`, for example `"https://example.com"`. It must start with
+https, because people run what that address sends.
 
 ## Try it
 

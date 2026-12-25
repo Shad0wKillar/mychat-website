@@ -14,15 +14,24 @@ fail() {
 }
 has() { command -v "$1" >/dev/null 2>&1; }
 
+need_root() {
+  if [ "$(id -u)" -ne 0 ] && ! has sudo && ! has doas; then
+    fail "This step needs administrator rights, and neither sudo nor doas is available."
+  fi
+}
+
+# With sudo, files meant for this account would go to root's or could not be updated later.
+refuse_sudo() {
+  [ "$(id -u)" -ne 0 ] || [ -z "${SUDO_USER:-}" ] || fail "Run this again without sudo."
+}
+
 as_root() {
   if [ "$(id -u)" -eq 0 ]; then
     "$@"
   elif has sudo; then
     sudo "$@"
-  elif has doas; then
-    doas "$@"
   else
-    fail "This step needs administrator rights, and neither sudo nor doas is available."
+    doas "$@"
   fi
 }
 
@@ -57,23 +66,27 @@ install_mac() {
   else
     name=MyChat-mac-x64.dmg
   fi
+  refuse_sudo
   if pgrep -x MyChat >/dev/null 2>&1; then fail "Quit MyChat, then run this again."; fi
   download "$name"
   mkdir "$work/disk"
-  hdiutil attach -quiet -nobrowse -readonly -mountpoint "$work/disk" "$work/$name"
+  hdiutil attach -quiet -nobrowse -readonly -mountpoint "$work/disk" "$work/$name" ||
+    fail "The downloaded disk image could not be opened. Try again."
   mounted=1
   target=/Applications
   [ -w "$target" ] || { target="$HOME/Applications" && mkdir -p "$target"; }
   # Copied next to the old app first, so a failed copy leaves the old one working.
-  rm -rf "$target/.MyChat.new"
-  cp -R "$work/disk/MyChat.app" "$target/.MyChat.new"
-  rm -rf "$target/MyChat.app"
-  mv "$target/.MyChat.new" "$target/MyChat.app"
+  partial="$target/.MyChat.new"
+  rm -rf "$partial"
+  cp -R "$work/disk/MyChat.app" "$partial" || fail "It could not be copied to $target."
+  { rm -rf "$target/MyChat.app" && mv "$partial" "$target/MyChat.app"; } ||
+    fail "The old version could not be replaced. Move MyChat from $target to the Trash, then run this again."
   say "MyChat is installed. Opening it now."
-  open "$target/MyChat.app"
+  open "$target/MyChat.app" || say "Open it from $target."
 }
 
 install_appimage() {
+  refuse_sudo
   case "$machine" in
     x86_64) name=MyChat-linux-x86_64.AppImage ;;
     *) name=MyChat-linux-arm64.AppImage ;;
@@ -87,8 +100,8 @@ install_appimage() {
   icon="$work/squashfs-root/usr/share/icons/hicolor/512x512/apps/mychat.png"
   [ ! -f "$icon" ] || cp "$icon" "$data/icons/hicolor/512x512/apps/mychat.png"
   # A new file rather than an overwrite, because the app may be running.
-  mv "$work/$name" "$app.new"
-  mv "$app.new" "$app"
+  partial="$app.new"
+  { mv "$work/$name" "$partial" && mv "$partial" "$app"; } || fail "It could not be saved in $data/mychat."
   ln -sf "$app" "$HOME/.local/bin/mychat"
   cat >"$data/applications/app.mychat.desktop.desktop" <<ENTRY
 [Desktop Entry]
@@ -111,6 +124,15 @@ install_linux() {
   if ldd --version 2>&1 | grep -qi musl; then
     fail "MyChat needs a system with glibc. This one uses musl."
   fi
+  # The app is built on Ubuntu 22.04, and its newest libraries need this version.
+  glibc=$(getconf GNU_LIBC_VERSION 2>/dev/null | awk '{ split($2, v, "."); print v[1] * 1000 + v[2] }') || glibc=
+  if [ -n "$glibc" ] && [ "$glibc" -lt 2034 ]; then
+    fail "This system is too old for MyChat. It needs glibc 2.34, as in Ubuntu 22.04 or Debian 12."
+  fi
+  # A 32-bit system can run on a 64-bit kernel, which is all that uname shows. Raspberry Pi OS does this.
+  if [ "$(getconf LONG_BIT 2>/dev/null || true)" = 32 ]; then
+    fail "MyChat needs a 64-bit system. This one is 32-bit."
+  fi
   # SteamOS is Arch underneath, but its system folders are read-only.
   # shellcheck source=/dev/null
   system=$(. /etc/os-release 2>/dev/null && printf '%s' "${ID:-}") || system=
@@ -119,6 +141,7 @@ install_linux() {
       x86_64) name=MyChat-linux-x64.pacman ;;
       *) name=MyChat-linux-aarch64.pacman ;;
     esac
+    need_root
     download "$name"
     say "Installing. Your password may be needed."
     as_root pacman -U --noconfirm "$work/$name" ||
@@ -128,6 +151,7 @@ install_linux() {
       x86_64) name=MyChat-linux-amd64.deb ;;
       *) name=MyChat-linux-arm64.deb ;;
     esac
+    need_root
     download "$name"
     # apt reads the file as its own user, which cannot open a private folder.
     chmod 755 "$work"
@@ -137,7 +161,11 @@ install_linux() {
   else
     install_appimage
   fi
-  say "MyChat is installed. Open it from your apps menu, or type: mychat"
+  if has mychat; then
+    say "MyChat is installed. Open it from your apps menu, or type: mychat"
+  else
+    say "MyChat is installed. Open it from your apps menu."
+  fi
 }
 
 main() {
@@ -148,9 +176,10 @@ main() {
     arm64 | aarch64) machine=arm64 ;;
     *) fail "There is no version for this processor ($machine)." ;;
   esac
-  work=$(mktemp -d)
+  work=$(mktemp -d) || fail "A temporary folder could not be made."
   mounted=
-  trap '[ -z "$mounted" ] || hdiutil detach -quiet "$work/disk" || true; rm -rf "$work"' EXIT
+  partial=
+  trap '[ -z "$mounted" ] || hdiutil detach -quiet "$work/disk" || true; rm -rf "$work" ${partial:+"$partial"}' EXIT
   trap 'exit 1' HUP INT TERM
   case "$(uname -s)" in
     Darwin) install_mac ;;

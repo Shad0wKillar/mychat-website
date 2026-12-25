@@ -7,5 +7,6 @@
   const root = document.documentElement;
   root.dataset.detected = detected;
   root.dataset.system = linked ?? (location.hash === "#linux-files" ? "linux" : detected);
-  if (/Android|iPhone/.test(agent)) root.dataset.phone = "";
+  // An iPad calls itself a Mac, but no Mac has a touch screen.
+  if (/Android|iPhone|iPad/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1)) root.dataset.phone = "";
 }
